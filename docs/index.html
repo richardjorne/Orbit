@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101419">
+<title>Orbit · 磁盘空间分析</title>
+<link rel="icon" href="orbit.png">
+<link rel="apple-touch-icon" href="orbit.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="orbit.js"></script>
+</head>
+<body>
+<main>
+<div class="opening">
+<header>
+  <a href="./index.html" class="brand"><img alt="" src="orbit.png" width="40" height="40">Orbit</a>
+  <button id="language" lang="en">EN</button>
+</header>
+<div class="hero">
+  <section class="copy">
+    <h1><span id="headline">磁盘空间</span><br><em id="question">都去哪了？</em></h1>
+    <a class="download" href="Orbit.zip" download>
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      <span id="get">下载 Mac 版</span>
+    </a>
+    <span class="version">macOS 11+</span>
+    <div class="directory"><button id="back">←</button><strong id="location">Macintosh HD</strong><small id="demo">示例</small></div>
+    <div id="rows"></div>
+  </section>
+  <section id="visual" aria-label="互动磁盘图">
+    <svg id="chart" viewBox="-325 -325 650 650" aria-hidden="true">
+      <g id="ticks"></g><g id="sectors"></g>
+    </svg>
+    <button id="hub"><strong id="amount"></strong><span id="unit"></span></button>
+  </section>
+</div>
+</div>
+<div class="features">
+  <section class="discover">
+    <div class="spread">
+      <div class="intro">
+        <h2><span id="find">大文件，</span><br><em id="findEnd">一眼找到。</em></h2>
+        <p id="findText">扫描磁盘或文件夹，按类型筛选，最占空间的排在最前面。</p>
+        <div id="filters">
+          <button id="all" aria-pressed="true">全部</button>
+          <button id="video">视频</button>
+          <button id="archive">压缩包</button>
+          <button id="image">图片</button>
+        </div>
+      </div>
+      <div class="library">
+        <div class="filesHeading"><span id="filesTitle">所有文件</span><small id="sample">示例</small></div>
+        <div id="files"></div>
+        <a class="toReview" href="#review"><span id="selected">待清理</span><b id="total"></b><span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="review" id="review">
+    <div class="spread">
+      <div class="intro">
+        <h2><span id="clean">先核对，</span><br><em id="cleanEnd">再清理。</em></h2>
+        <p id="cleanText">确认文件路径，移出想保留的项目。剩下的由你决定是否移入废纸篓。</p>
+        <div id="queue"></div>
+        <button id="reset">重置示例</button>
+      </div>
+      <div class="meter">
+        <svg viewBox="-200 -200 400 400" aria-hidden="true">
+          <circle r="188" class="rim"/><circle r="168" class="rim"/>
+          <circle r="139" class="rim"/><circle r="111" class="rim"/>
+          <g id="marks"></g><g id="bands"></g>
+        </svg>
+        <div aria-live="polite"><span id="space">已选空间</span><strong><span id="saving"></span><small> GB</small></strong></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+</body>
+</html>
